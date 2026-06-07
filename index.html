@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<!-- Declaración del tipo de documento. Indica que el documento es HTML5 -->
+
+<html lang="es">
+<!-- Inicio del documento HTML. El atributo lang="es" especifica que el idioma es español -->
+
+<head>
+  <meta charset="UTF-8">
+  <!-- Define la codificación de caracteres como UTF-8, compatible con la mayoría de los caracteres del mundo -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Hace que el diseño sea responsive, adaptándose al ancho del dispositivo (especial para móviles) -->
+
+  <title>Veterinaria Mascota Feliz</title>
+  <!-- Título de la pestaña del navegador -->
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Enlace a la hoja de estilos de Bootstrap 5, para usar sus clases CSS -->
+
+  <!-- Font Awesome para iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <!-- Incluye los estilos de Font Awesome para usar íconos como el de la pata -->
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <!-- Hoja de estilos personalizada (ubicada en una carpeta local llamada 'assets/css') -->
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#navbar-example" data-bs-offset="100">
+<!-- El atributo `data-bs-spy="scroll"` activa el ScrollSpy de Bootstrap para resaltar la sección visible -->
+<!-- `data-bs-target="#navbar-example"` indica qué barra de navegación resaltar -->
+<!-- `data-bs-offset="100"` ajusta el punto de activación (útil si la barra de navegación es fija) -->
+
+  <!-- Spinner de carga -->
+<div id="loadingSpinner">
+  <!-- Contenedor general del spinner (sin clases Bootstrap) -->
+
+  <div class="spinner-border text-primary" role="status">
+    <!-- `spinner-border`: clase Bootstrap que crea un spinner circular giratorio -->
+    <!-- `text-primary`: aplica color azul (según la paleta primaria de Bootstrap) -->
+    <!-- `role="status"`: semántica ARIA que indica que es un indicador de estado -->
+    
+    <span class="visually-hidden">Cargando...</span>
+    <!-- `visually-hidden`: clase Bootstrap que oculta visualmente el contenido, 
+         pero lo deja disponible para lectores de pantalla (accesibilidad) -->
+  </div>
+</div>
+
+<!-- Barra de navegación -->
+<nav id="navbar-example" class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <!-- `navbar`: clase base para crear una barra de navegación -->
+  <!-- `navbar-expand-lg`: permite que la navbar sea colapsable y se expanda a partir de pantallas grandes (`lg`) -->
+  <!-- `navbar-dark`: aplica colores claros al texto (útil sobre fondo oscuro) -->
+  <!-- `bg-dark`: aplica fondo negro o gris oscuro -->
+  <!-- `fixed-top`: fija la barra en la parte superior incluso al hacer scroll -->
+
+  <div class="container">
+    <!-- `container`: clase Bootstrap que centra y aplica márgenes laterales al contenido -->
+
+    <a class="navbar-brand" href="#">
+      <!-- `navbar-brand`: clase para el logotipo o nombre de la marca -->
+
+      <i class="fas fa-paw me-2"></i>Mascota Feliz
+      <!-- `fas fa-paw`: ícono de pata (de Font Awesome, no Bootstrap) -->
+      <!-- `me-2`: margin-end (margen derecho) de nivel 2, para separar el ícono del texto -->
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar">
+      <!-- `navbar-toggler`: botón que aparece en dispositivos pequeños para desplegar menú -->
+      <!-- `data-bs-toggle="offcanvas"`: activa un menú lateral (offcanvas) en lugar del menú colapsable clásico -->
+      <!-- `data-bs-target="#offcanvasNavbar"`: vincula este botón con el menú offcanvas -->
+    >
+      <span class="navbar-toggler-icon"></span>
+      <!-- `navbar-toggler-icon`: ícono "hamburguesa" (3 líneas) que indica el menú colapsable -->
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <!-- `collapse`: clase que permite ocultar/mostrar este bloque al presionar el botón en móviles -->
+      <!-- `navbar-collapse`: clase necesaria para el comportamiento responsive del menú -->
+      <!-- `id="navbarNav"`: se enlaza con la funcionalidad JS (aunque aquí no se está usando `collapse` con `data-bs-toggle`) -->
+
+      <ul class="navbar-nav ms-auto">
+        <!-- `navbar-nav`: convierte esta lista en un grupo de enlaces de navegación -->
+        <!-- `ms-auto`: margin-start auto, empuja el contenido hacia la derecha (alinea los ítems a la derecha) -->
+
+        <li class="nav-item">
+          <!-- `nav-item`: clase para un ítem dentro del menú de navegación -->
+          <a class="nav-link" href="#inicio">Inicio</a>
+          <!-- `nav-link`: estilo de enlace de navegación -->
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#servicios">Servicios</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#equipo">Equipo</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#faq">Preguntas Frecuentes</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#contacto">Contacto</a>
+        </li>
+      </ul>
+
+      <button class="btn btn-outline-light ms-3" id="btnReserva">
+        <!-- `btn`: clase base para botones Bootstrap -->
+        <!-- `btn-outline-light`: botón con borde blanco y fondo transparente -->
+        <!-- `ms-3`: margin-start 3, agrega espacio a la izquierda del botón -->
+        <i class="fas fa-calendar-check me-1"></i> Reservar cita
+        <!-- `me-1`: margin-end 1, separa el ícono del texto -->
+      </button>
+    </div>
+  </div>
+</nav>
+
+    <!-- Menú lateral Offcanvas -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+  <!-- 
+    Contenedor principal del menú lateral (offcanvas).
+    - `offcanvas`: clase de Bootstrap que activa el comportamiento offcanvas.
+    - `offcanvas-end`: hace que el menú se deslice desde la derecha (end).
+    - `tabindex="-1"`: permite que el componente no reciba foco automático al cargar.
+    - `id="offcanvasNavbar"`: identificador único del componente.
+    - `aria-labelledby`: conecta con el título accesible del menú.
+  -->
+
+  <div class="offcanvas-header">
+    <!-- Cabecera del menú lateral -->
+
+    <h5 class="offcanvas-title" id="offcanvasNavbarLabel">
+      <!-- Título del menú offcanvas con ícono -->
+      <i class="fas fa-paw me-2"></i>Mascota Feliz
+      <!-- Ícono de pata con margen a la derecha (`me-2`) y el nombre de la veterinaria -->
+    </h5>
+
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    <!-- 
+      Botón para cerrar el offcanvas.
+      - `btn-close`: estilo del botón de cierre.
+      - `btn-close-white`: botón con icono blanco (porque el fondo puede ser oscuro).
+      - `data-bs-dismiss="offcanvas"`: cierra el componente automáticamente.
+      - `aria-label="Close"`: accesibilidad para lectores de pantalla.
+    -->
+  </div>
+
+  <div class="offcanvas-body">
+    <!-- Cuerpo del menú lateral: contiene la navegación y botones -->
+
+    <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+      <!-- 
+        Lista de navegación dentro del menú lateral.
+        - `justify-content-end`: alinea los elementos al final del contenedor.
+        - `flex-grow-1`: permite que el ul crezca para ocupar el espacio disponible.
+        - `pe-3`: padding end de 1rem (espacio a la derecha).
+      -->
+
+      <li class="nav-item">
+        <a class="nav-link" href="#inicio">Inicio</a>
+        <!-- Enlace que navega a la sección con id="inicio" -->
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#servicios">Servicios</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#equipo">Equipo</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#faq">Preguntas Frecuentes</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#contacto">Contacto</a>
+      </li>
+    </ul>
+
+    <button class="btn btn-primary w-100 mt-3" id="btnReservaMobile">
+      <!-- 
+        Botón de reserva para dispositivos móviles, ocupa el 100% del ancho (`w-100`) 
+        y tiene un margen superior (`mt-3`) para separar del menú.
+      -->
+      <i class="fas fa-calendar-check me-1"></i> Reservar cita
+      <!-- Ícono de calendario con margen a la derecha (`me-1`) y texto -->
+    </button>
+  </div>
+</div>
+
+<!-- Sección Hero -->
+<section id="inicio" class="hero-section text-center">
+  <!-- 
+    Sección principal de bienvenida.
+    - `id="inicio"`: permite que los enlaces de navegación puedan saltar directamente aquí.
+    - `hero-section`: clase personalizada que podrías definir en tu CSS para estilos específicos.
+    - `text-center`: centra el contenido horizontalmente.
+  -->
+
+  <div class="container">
+    <!-- Contenedor Bootstrap que centra y agrega márgenes laterales para adaptar el contenido -->
+
+    <h1 class="display-4 fw-bold mb-4">Cuidamos a tu mascota como en casa</h1>
+    <!-- 
+      Título principal:
+      - `display-4`: tamaño grande de letra (uno de los tamaños display de Bootstrap).
+      - `fw-bold`: fuente en negrita.
+      - `mb-4`: margen inferior para separar del texto siguiente.
+    -->
+
+    <p class="lead mb-5">Servicios veterinarios de calidad con el mejor equipo profesional</p>
+    <!-- 
+      Párrafo destacado:
+      - `lead`: estilo más grande y ligero para destacar la introducción.
+      - `mb-5`: margen inferior amplio para separar del grupo de botones.
+    -->
+
+    <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+      <!-- 
+        Contenedor de los botones:
+        - `d-grid gap-2`: en dispositivos móviles los botones se apilan con separación.
+        - `d-sm-flex`: a partir de tamaño "sm" se muestran en línea como flexbox.
+        - `justify-content-sm-center`: centra los botones horizontalmente en pantallas ≥ sm.
+      -->
+
+      <button type="button" class="btn btn-primary btn-lg px-4 gap-3" id="btnServicios">
+        <!-- 
+          Botón destacado:
+          - `btn btn-primary`: botón azul principal de Bootstrap.
+          - `btn-lg`: tamaño grande.
+          - `px-4`: padding horizontal (izquierda y derecha) de 1.5rem.
+          - `gap-3`: separación entre el ícono y el texto si fuese un grupo.
+        -->
+        <i class="fas fa-stethoscope me-1"></i> Nuestros servicios
+        <!-- Ícono de estetoscopio con margen a la derecha (`me-1`) y texto del botón -->
+      </button>
+
+      <button type="button" class="btn btn-outline-light btn-lg px-4" id="btnContacto">
+        <!-- 
+          Segundo botón:
+          - `btn-outline-light`: botón transparente con borde blanco (ideal para fondos oscuros).
+          - `btn-lg`: botón grande.
+          - `px-4`: padding horizontal amplio.
+        -->
+        <i class="fas fa-phone me-1"></i> Contactar
+        <!-- Ícono de teléfono con margen derecho y texto -->
+      </button>
+
+    </div> <!-- Cierre del contenedor de botones -->
+  </div> <!-- Cierre del contenedor Bootstrap -->
+</section>
+
+
+  <!-- Sección Servicios -->
+<section id="servicios" class="py-5">
+  <!-- 
+    Sección de servicios:
+    - `id="servicios"`: permite el scroll automático desde el menú de navegación.
+    - `py-5`: padding vertical (arriba y abajo) grande usando Bootstrap.
+  -->
+
+  <div class="container">
+    <!-- Contenedor de Bootstrap que centra y limita el ancho del contenido -->
+
+    <div class="text-center mb-5">
+      <!-- Encabezado de sección centrado -->
+      <h2 class="fw-bold">Nuestros Servicios</h2>
+      <!-- Título principal en negrita -->
+      <p class="lead text-muted">Ofrecemos una amplia gama de servicios para el cuidado de tu mascota</p>
+      <!-- Subtítulo con estilo `lead` (más grande y ligero) y texto gris (`text-muted`) -->
+    </div>
+
+    <div class="row g-4">
+      <!-- 
+        Contenedor en forma de fila (`row`) con separación (`g-4`) entre columnas y filas.
+        Las siguientes columnas se distribuyen de 3 en 3 en pantallas medianas (md) y mayores.
+      -->
+
+      <!-- 🔹 Servicio 1: Vacunación -->
+      <div class="col-md-4">
+        <!-- Columna que ocupa 4/12 del ancho en pantallas medianas y más -->
+        <div class="card h-100 border-0 shadow-sm pet-card">
+          <!-- Tarjeta (card):
+            - `h-100`: iguala la altura de todas las tarjetas.
+            - `border-0`: sin bordes.
+            - `shadow-sm`: sombra suave.
+            - `pet-card`: clase personalizada (opcional).
+          -->
+          <div class="card-body text-center">
+            <!-- Cuerpo de la tarjeta con texto centrado -->
+
+            <div class="service-icon">
+              <i class="fas fa-syringe"></i>
+              <!-- Ícono de jeringa para representar vacunación -->
+            </div>
+
+            <h5 class="card-title">Vacunación</h5>
+            <!-- Título del servicio -->
+
+            <p class="card-text">Programas completos de vacunación para perros, gatos y otras mascotas.</p>
+            <!-- Descripción breve -->
+
+            <button class="btn btn-outline-primary btn-sm servicio-btn" data-servicio="vacunacion">Más info</button>
+            <!-- 
+              Botón pequeño:
+              - `btn-outline-primary`: estilo con borde azul.
+              - `servicio-btn`: clase para seleccionarlo con jQuery.
+              - `data-servicio`: atributo personalizado para identificar el servicio.
+            -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 🔹 Servicio 2: Cirugía -->
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm pet-card">
+          <div class="card-body text-center">
+            <div class="service-icon">
+              <i class="fas fa-cut"></i>
+              <!-- Ícono de tijera (cirugía) -->
+            </div>
+            <h5 class="card-title">Cirugía</h5>
+            <p class="card-text">Intervenciones quirúrgicas con los más altos estándares de seguridad.</p>
+            <button class="btn btn-outline-primary btn-sm servicio-btn" data-servicio="cirugia">Más info</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🔹 Servicio 3: Odontología -->
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm pet-card">
+          <div class="card-body text-center">
+            <div class="service-icon">
+              <i class="fas fa-tooth"></i>
+              <!-- Ícono dental -->
+            </div>
+            <h5 class="card-title">Odontología</h5>
+            <p class="card-text">Cuidado dental profesional para prevenir enfermedades bucales.</p>
+            <button class="btn btn-outline-primary btn-sm servicio-btn" data-servicio="odontologia">Más info</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🔹 Servicio 4: Peluquería -->
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm pet-card">
+          <div class="card-body text-center">
+            <div class="service-icon">
+              <i class="fas fa-paw"></i>
+              <!-- Ícono de huella -->
+            </div>
+            <h5 class="card-title">Peluquería</h5>
+            <p class="card-text">Baño, corte de pelo y arreglo de uñas para que tu mascota luzca perfecta.</p>
+            <button class="btn btn-outline-primary btn-sm servicio-btn" data-servicio="peluqueria">Más info</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🔹 Servicio 5: Chequeo General -->
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm pet-card">
+          <div class="card-body text-center">
+            <div class="service-icon">
+              <i class="fas fa-heartbeat"></i>
+              <!-- Ícono de corazón con pulso -->
+            </div>
+            <h5 class="card-title">Chequeo General</h5>
+            <p class="card-text">Revisiones completas para detectar problemas de salud a tiempo.</p>
+            <button class="btn btn-outline-primary btn-sm servicio-btn" data-servicio="chequeo">Más info</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🔹 Servicio 6: Nutrición -->
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm pet-card">
+          <div class="card-body text-center">
+            <div class="service-icon">
+              <i class="fas fa-utensils"></i>
+              <!-- Ícono de utensilios para representar la nutrición -->
+            </div>
+            <h5 class="card-title">Nutrición</h5>
+            <p class="card-text">Asesoramiento nutricional personalizado para cada tipo de mascota.</p>
+            <button class="btn btn-outline-primary btn-sm servicio-btn" data-servicio="nutricion">Más info</button>
+          </div>
+        </div>
+      </div>
+
+    </div> <!-- Fin de la fila de servicios -->
+  </div> <!-- Fin del contenedor -->
+</section>
+
+
+ <!-- Sección Equipo -->
+<section id="equipo" class="py-5 bg-light">
+  <!-- 
+    Sección con id="equipo" para navegación mediante anclaje.
+    - `py-5`: padding vertical amplio.
+    - `bg-light`: fondo claro para diferenciar visualmente esta sección.
+  -->
+
+  <div class="container">
+    <!-- Contenedor Bootstrap para centrar y limitar el ancho del contenido -->
+
+    <div class="text-center mb-5">
+      <!-- Cabecera de la sección con texto centrado -->
+      <h2 class="fw-bold">Nuestro Equipo</h2>
+      <!-- Título destacado con fuente en negrita -->
+      <p class="lead text-muted">Profesionales altamente cualificados para el cuidado de tu mascota</p>
+      <!-- Subtítulo en fuente grande y con color gris claro -->
+    </div>
+
+    <div class="row g-4">
+      <!-- Fila de Bootstrap con espacio (`g-4`) entre columnas -->
+
+      <!-- 👩‍⚕️ Miembro del equipo 1 -->
+      <div class="col-md-4">
+        <!-- Columna que ocupa 4/12 partes en pantallas medianas y mayores -->
+        <div class="card border-0 shadow-sm pet-card">
+          <!-- 
+            Tarjeta del miembro del equipo:
+            - `border-0`: sin borde exterior.
+            - `shadow-sm`: sombra suave.
+            - `pet-card`: clase personalizada opcional para aplicar estilos adicionales.
+          -->
+          <img src="https://randomuser.me/api/portraits/women/43.jpg" class="card-img-top" alt="Veterinaria">
+          <!-- Imagen en la parte superior de la tarjeta con una veterinaria ficticia -->
+
+          <div class="card-body text-center">
+            <!-- Cuerpo de la tarjeta con texto centrado -->
+            <h5 class="card-title">Dra. Laura Martínez</h5>
+            <!-- Nombre del profesional -->
+            <p class="text-muted">Veterinaria General</p>
+            <!-- Especialidad con texto gris claro -->
+            <p class="card-text">Especializada en medicina interna con más de 10 años de experiencia.</p>
+            <!-- Descripción del perfil -->
+            <button class="btn btn-primary btn-sm equipo-btn" data-vet="laura">Ver perfil</button>
+            <!-- 
+              Botón pequeño azul (`btn-sm btn-primary`) para interactuar.
+              - `equipo-btn`: clase para usar con jQuery o JS.
+              - `data-vet`: atributo personalizado que identifica a la persona.
+            -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 👨‍⚕️ Miembro del equipo 2 -->
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm pet-card">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" class="card-img-top" alt="Veterinario">
+          <!-- Imagen de un veterinario masculino -->
+          <div class="card-body text-center">
+            <h5 class="card-title">Dr. Carlos Rodríguez</h5>
+            <p class="text-muted">Cirujano Veterinario</p>
+            <p class="card-text">Especialista en cirugía de tejidos blandos y ortopedia veterinaria.</p>
+            <button class="btn btn-primary btn-sm equipo-btn" data-vet="carlos">Ver perfil</button>
+            <!-- data-vet="carlos" identifica a este profesional -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 👩‍⚕️ Miembro del equipo 3 -->
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm pet-card">
+          <img src="https://randomuser.me/api/portraits/women/65.jpg" class="card-img-top" alt="Veterinaria">
+          <!-- Imagen de otra profesional -->
+          <div class="card-body text-center">
+            <h5 class="card-title">Dra. Ana Sánchez</h5>
+            <p class="text-muted">Odontóloga Veterinaria</p>
+            <p class="card-text">Experta en salud dental y tratamientos bucales para mascotas.</p>
+            <button class="btn btn-primary btn-sm equipo-btn" data-vet="ana">Ver perfil</button>
+            <!-- data-vet="ana" permite luego mostrar su perfil individual con JavaScript -->
+          </div>
+        </div>
+      </div>
+
+    </div> <!-- Fin de la fila -->
+  </div> <!-- Fin del contenedor -->
+</section>
+
+
+<!-- Sección Preguntas Frecuentes (Acordeón) -->
+<section id="faq" class="py-5">
+  <!-- 
+    Sección con id="faq" para anclaje en la navegación.
+    - `py-5`: padding vertical amplio.
+  -->
+
+  <div class="container">
+    <!-- Contenedor Bootstrap para centrar el contenido -->
+
+    <div class="text-center mb-5">
+      <!-- Cabecera de la sección -->
+      <h2 class="fw-bold">Preguntas Frecuentes</h2>
+      <!-- Título en negrita -->
+      <p class="lead text-muted">Resolvemos tus dudas sobre el cuidado de tu mascota</p>
+      <!-- Subtítulo descriptivo con estilo suave -->
+    </div>
+
+    <!-- Acordeón Bootstrap -->
+    <div class="accordion" id="faqAccordion">
+      <!-- Contenedor principal del acordeón -->
+
+     <!-- Pregunta 1 -->
+<!-- Contenedor de un ítem del acordeón -->
+<div class="accordion-item">
+  
+  <!-- Encabezado del ítem del acordeón -->
+  <h2 class="accordion-header" id="headingOne">
+    
+    <!-- Botón que controla la expansión o colapso del contenido -->
+    <button class="accordion-button collapsed" type="button">
+            data-bs-toggle="collapse"         <!-- Indica que el botón activa una acción de colapsarexpandir -->
+            data-bs-target="#collapseOne"     <!-- Especifica el ID del contenido que se colapsa o expande -->
+            aria-expanded="false"             <!-- Indica si el contenido está expandido (false = colapsado inicialmente) -->
+            aria-controls="collapseOne">      <!-- Relaciona el botón con el contenido que controla -->
+      ¿Con qué frecuencia debo llevar a mi mascota al veterinario?
+      <!-- Texto visible en el botón del acordeón (la pregunta) -->
+    </button>
+  </h2>
+
+  <!-- Contenedor del contenido colapsable del acordeón -->
+  <div id="collapseOne" class="accordion-collapse collapse">
+       aria-labelledby="headingOne"           <!-- Relaciona este contenido con su encabezado (para accesibilidad) -->
+       data-bs-parent="#faqAccordion">        <!-- Asegura que solo un ítem del acordeón esté abierto a la vez -->
+    
+    <!-- Cuerpo del acordeón, contiene la respuesta a la pregunta -->
+    <div class="accordion-body">
+      
+      <!-- Párrafo con la respuesta a la pregunta -->
+      <p>
+        Para mascotas adultas y sanas, recomendamos al menos una visita anual para chequeos generales y vacunación. 
+        Para cachorros, mascotas mayores o con condiciones especiales, las visitas pueden ser más frecuentes, 
+        según lo indique nuestro veterinario.
+      </p>
+
+    </div>
+  </div>
+</div>
+
+
+      <!-- Pregunta 2 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingTwo">
+          <button class="accordion-button collapsed" type="button"
+                  data-bs-toggle="collapse" data-bs-target="#collapseTwo"
+                  aria-expanded="false" aria-controls="collapseTwo">
+            ¿Qué vacunas son obligatorias para mi perro?
+          </button>
+        </h2>
+        <div id="collapseTwo" class="accordion-collapse collapse"
+             aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            <p>Las vacunas esenciales para perros incluyen:</p>
+            <ul>
+              <li>Rabia (obligatoria por ley)</li>
+              <li>Moquillo canino</li>
+              <li>Adenovirus canino tipo 1 y 2</li>
+              <li>Parvovirus canino</li>
+              <li>Parainfluenza canina</li>
+            </ul>
+            <p>Dependiendo del estilo de vida de tu perro, podrían recomendarse vacunas adicionales.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pregunta 3 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingThree">
+          <button class="accordion-button collapsed" type="button"
+                  data-bs-toggle="collapse" data-bs-target="#collapseThree"
+                  aria-expanded="false" aria-controls="collapseThree">
+            ¿Cómo sé si mi mascota tiene dolor?
+          </button>
+        </h2>
+        <div id="collapseThree" class="accordion-collapse collapse"
+             aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            <p>Las mascotas a menudo ocultan el dolor, pero hay señales que pueden indicar que algo no está bien:</p>
+            <ul>
+              <li>Cambios en el comportamiento (agresividad o aislamiento)</li>
+              <li>Dificultad para moverse o saltar</li>
+              <li>Lamido excesivo de una zona específica</li>
+              <li>Cambios en el apetito o en los hábitos de sueño</li>
+              <li>Vocalización inusual (gemidos, quejidos)</li>
+            </ul>
+            <p>Si notas alguno de estos síntomas, te recomendamos programar una cita.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pregunta 4 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingFour">
+          <button class="accordion-button collapsed" type="button"
+                  data-bs-toggle="collapse" data-bs-target="#collapseFour"
+                  aria-expanded="false" aria-controls="collapseFour">
+            ¿Ofrecen servicios de emergencia las 24 horas?
+          </button>
+        </h2>
+        <div id="collapseFour" class="accordion-collapse collapse"
+             aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            <p>Sí, contamos con servicio de urgencias veterinarias las 24 horas del día, los 365 días del año. En caso de emergencia, llama al número de contacto y te atenderemos inmediatamente.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pregunta 5 -->
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingFive">
+          <button class="accordion-button collapsed" type="button"
+                  data-bs-toggle="collapse" data-bs-target="#collapseFive"
+                  aria-expanded="false" aria-controls="collapseFive">
+            ¿Qué métodos de pago aceptan?
+          </button>
+        </h2>
+        <div id="collapseFive" class="accordion-collapse collapse"
+             aria-labelledby="headingFive" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            <p>Aceptamos los siguientes métodos de pago:</p>
+            <ul>
+              <li>Efectivo</li>
+              <li>Tarjetas de crédito y débito (Visa, MasterCard, American Express)</li>
+              <li>Transferencias bancarias</li>
+              <li>Algunos seguros veterinarios (consulta con nuestro personal)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div> <!-- Fin del acordeón -->
+  </div> <!-- Fin del contenedor -->
+</section>
+
+
+    <!-- Sección Contacto -->
+    <section id="contacto" class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h2 class="fw-bold mb-4">Contacta con nosotros</h2>
+                    <p class="lead mb-4">Estamos aquí para ayudarte con cualquier pregunta o para programar una cita.</p>
+                    
+                    <div class="mb-4">
+                        <h5><i class="fas fa-map-marker-alt me-2 text-primary"></i> Dirección</h5>
+                        <p>Calle Mascotas Felices 123, Ciudad Animal</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5><i class="fas fa-phone me-2 text-primary"></i> Teléfono</h5>
+                        <p>+34 123 456 789</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5><i class="fas fa-envelope me-2 text-primary"></i> Email</h5>
+                        <p>info@mascotafeliz.com</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5><i class="fas fa-clock me-2 text-primary"></i> Horario</h5>
+                        <p>Lunes a Viernes: 9:00 - 20:00<br>
+                        Sábados: 10:00 - 14:00<br>
+                        Urgencias: 24/7</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h4 class="card-title mb-4">Formulario de contacto</h4>
+                            <form id="contactForm">
+                                <div class="mb-3">
+                                    <label for="nombre" class="form-label">Nombre</label>
+                                    <input type="text" class="form-control" id="nombre" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="telefono" class="form-label">Teléfono</label>
+                                    <input type="tel" class="form-control" id="telefono">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="asunto" class="form-label">Asunto</label>
+                                    <select class="form-select" id="asunto">
+                                        <option value="consulta">Consulta general</option>
+                                        <option value="cita">Pedir cita</option>
+                                        <option value="emergencia">Emergencia</option>
+                                        <option value="otro">Otro</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="mensaje" class="form-label">Mensaje</label>
+                                    <textarea class="form-control" id="mensaje" rows="4" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary" id="btnEnviar">
+                                    <i class="fas fa-paper-plane me-1"></i> Enviar mensaje
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5><i class="fas fa-paw me-2"></i>Mascota Feliz</h5>
+                    <p>Cuidando a tus mascotas desde 2010</p>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5>Enlaces rápidos</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#inicio" class="text-white">Inicio</a></li>
+                        <li><a href="#servicios" class="text-white">Servicios</a></li>
+                        <li><a href="#equipo" class="text-white">Equipo</a></li>
+                        <li><a href="#faq" class="text-white">Preguntas Frecuentes</a></li>
+                        <li><a href="#contacto" class="text-white">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Síguenos</h5>
+                    <div class="social-icons">
+                        <a href="#" class="text-white me-2"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-2"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                    <div class="mt-3">
+                        <button class="btn btn-outline-light btn-sm" id="btnSubir">
+                            <i class="fas fa-arrow-up me-1"></i> Volver arriba
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <div class="row">
+                <div class="col-12">
+                    <p class="mb-0">&copy; 2023 Veterinaria Mascota Feliz. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal para reserva de cita -->
+    <div class="modal fade" id="reservaModal" tabindex="-1" aria-labelledby="reservaModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="reservaModalLabel">Reservar cita</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="reservaForm">
+                        <div class="mb-3">
+                            <label for="nombreReserva" class="form-label">Nombre completo</label>
+                            <input type="text" class="form-control" id="nombreReserva" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="emailReserva" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="emailReserva" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="telefonoReserva" class="form-label">Teléfono</label>
+                            <input type="tel" class="form-control" id="telefonoReserva" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="mascotaReserva" class="form-label">Tipo de mascota</label>
+                            <select class="form-select" id="mascotaReserva" required>
+                                <option value="">Seleccione...</option>
+                                <option value="perro">Perro</option>
+                                <option value="gato">Gato</option>
+                                <option value="ave">Ave</option>
+                                <option value="roedor">Roedor</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="servicioReserva" class="form-label">Servicio requerido</label>
+                            <select class="form-select" id="servicioReserva" required>
+                                <option value="">Seleccione...</option>
+                                <option value="consulta">Consulta general</option>
+                                <option value="vacunacion">Vacunación</option>
+                                <option value="cirugia">Cirugía</option>
+                                <option value="odontologia">Odontología</option>
+                                <option value="peluqueria">Peluquería</option>
+                                <option value="emergencia">Emergencia</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="fechaReserva" class="form-label">Fecha preferida</label>
+                            <input type="date" class="form-control" id="fechaReserva" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="mensajeReserva" class="form-label">Detalles adicionales</label>
+                            <textarea class="form-control" id="mensajeReserva" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="btnConfirmarReserva">Confirmar reserva</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para información de servicio -->
+    <div class="modal fade" id="servicioModal" tabindex="-1" aria-labelledby="servicioModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="servicioModalLabel">Información del servicio</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="servicioModalBody">
+                    <!-- Contenido dinámico -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para perfil de veterinario -->
+    <div class="modal fade" id="vetModal" tabindex="-1" aria-labelledby="vetModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="vetModalLabel">Perfil del veterinario</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="vetModalBody">
+                    <!-- Contenido dinámico -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Bootstrap 5 JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="/assets/js/script.js"></script>
+</body>
+</html>
